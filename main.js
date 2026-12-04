@@ -11,7 +11,10 @@ function setup() {
     platforms.push(new Platform(210, 430));
 
     for(let i = 1; i < 7; i++) {
-        
+        let x = random(0, width - 80);
+        let y = 430 - i * 75;
+
+        platforms.push(new Platform(x, y));
     }
 }
 
