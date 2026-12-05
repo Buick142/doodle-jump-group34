@@ -1,7 +1,15 @@
+import "./player.js";
+import "./playform.js";
+
 let player;
 let platforms = [];
 let x = 250;
 let y = 350;
+let playerImg;
+
+function preload() {
+    playerImg = loadImage("Player.png");
+}
 
 function setup() {
     createCanvas(500, 500);
@@ -19,5 +27,7 @@ function setup() {
 }
 
 function draw() {
-    background(0, 255, 255);
+    background(185,183,165);
+    player.show();
 }
+
