@@ -29,5 +29,6 @@ function setup() {
 function draw() {
     background(185,183,165);
     player.show();
+    player.move();
 }
 

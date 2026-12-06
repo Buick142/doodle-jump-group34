@@ -4,10 +4,22 @@ class Player {
         this.y = y;
     }
 
-show() {
-    push();
-    imageMode(CENTER);
-    image(playerImg, this.x, this.y, 40, 40);
-    pop();
+    move() {
+    const speed = 5;
+
+    if (keyIsDown(65)) {
+        this.x -= speed;
+    }
+
+    if (keyIsDown(68)) {
+        this.x += speed;
+    }
 }
+
+    show() {
+        push();
+        imageMode(CENTER);
+        image(playerImg, this.x, this.y, 40, 40);
+        pop();
+    }
 }
