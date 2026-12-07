@@ -1,5 +1,5 @@
 import "./player.js";
-import "./playform.js";
+import "./platform.js";
 
 let player;
 let platforms = [];
