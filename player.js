@@ -4,6 +4,18 @@ class Player {
         this.y = y;
     }
 
+    move() {
+    const speed = 5;
+
+    if (keyIsDown(65)) {
+        this.x -= speed;
+    }
+
+    if (keyIsDown(68)) {
+        this.x += speed;
+    }
+}
+
     show() {
         push();
         imageMode(CENTER);
