@@ -4,10 +4,10 @@ class Player {
         this.y = y;
     }
 
-show() {
-    push();
-    imageMode(CENTER);
-    image(playerImg, this.x, this.y, 40, 40);
-    pop();
-}
+    show() {
+        push();
+        imageMode(CENTER);
+        image(playerImg, this.x, this.y, 40, 40);
+        pop();
+    }
 }
