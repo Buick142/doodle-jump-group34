@@ -2,6 +2,8 @@ class Player {
     constructor(x, y) {
         this.x = x;
         this.y = y;
+        this.w = 40;
+        this.h = 40;
         this.velocityY = 0;
         this.gravity = 0.5;
         this.jumpForce = -12;
@@ -18,16 +20,15 @@ class Player {
         if (keyIsDown(68)) {
             this.x += speed;
         }
-    }
 
-    show() {
-        push();
-        imageMode(CENTER);
-        image(playerImg, this.x, this.y, 40, 40);
-        pop();
-    }
+        // Gravity
+        this.y += this.velocityY;
+        this.velocityY += this.gravity;
 
-    for(let platform of platforms) {
+        // Screen boundaries
+        this.x = constrain(this.x, 0, width - this.w);
+
+        for(let platform of platforms) {
         if( 
             this.velocityY > 0 &&
             this.x + this.w > platform.x &&
@@ -38,6 +39,14 @@ class Player {
             this.y = platform.y - this.h;
             this.velocityY = 0;
         }
+    }
+    }
+
+    show() {
+        push();
+        imageMode(CENTER);
+        image(playerImg, this.x, this.y, 40, 40);
+        pop();
     }
 
     jump() {
