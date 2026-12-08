@@ -28,6 +28,7 @@ class Player {
         // Screen boundaries
         this.x = constrain(this.x, 0, width - this.w);
 
+        // Collision with platforms
         for(let platform of platforms) {
         if( 
             this.velocityY > 0 &&
