@@ -1,6 +1,3 @@
-import "./player.js";
-import "./platform.js";
-
 let player;
 let platforms = [];
 let x = 250;
