@@ -28,7 +28,10 @@ function setup() {
 
 function draw() {
     background(185,183,165);
+
+    for (let platform of platforms){
+        platform.show();
+    }
     player.show();
     player.move();
 }
-

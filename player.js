@@ -33,7 +33,7 @@ class Player {
         if( 
             this.velocityY > 0 &&
             this.x + this.w > platform.x &&
-            this.x > platform.x + platform.w &&
+            this.x < platform.x + platform.w &&
             this.y + this.h <= platform.y + 10 &&
             this.y + this.h + this.velocityY >= platform.y
         ) {
