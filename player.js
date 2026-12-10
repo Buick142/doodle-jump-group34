@@ -6,7 +6,7 @@ class Player {
         this.h = 40;
         this.velocityY = 0;
         this.gravity = 0.5;
-        this.jumpForce = -12;
+        this.jumpForce = -10;
         this.speed = 5;
     }
 
@@ -38,7 +38,7 @@ class Player {
             this.y + this.h + this.velocityY >= platform.y
         ) {
             this.y = platform.y - this.h;
-            this.velocityY = 0;
+            this.velocityY = this.jumpForce;
         }
     }
     }
