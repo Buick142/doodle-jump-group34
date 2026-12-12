@@ -7,6 +7,8 @@ let x = 250;
 let y = 350;
 let playerImg;
 let cameraY = 0;
+let maxHorizontalDistance = 100;
+let verticalDistance = 75;
 
 function preload() {
     playerImg = loadImage("Player.png");
@@ -27,18 +29,29 @@ function setup() {
 }
 
 function generatePlatforms() {
-    let highestY = Math.min(...platforms.map(p => p.y));
+    let highestPlatform = platforms.reduce((prev, curr) => 
+        prev.y < curr.y ? prev : curr
+    );
 
-    while(highestY > cameraY - 500) {
-        let newX = random(0, width - 80);
-        let newY = highestY - 75;
+    while(highestPlatform.y > cameraY - 500) {
+
+        let minX = Math.max(0, highestPlatform.x - 100);
+        let maxX = Math.min(width - 80, highestPlatform.x + 100);
+
+        let newX = random(minX, maxX);
+        let newY = highestPlatform.y - 75;
 
         platforms.push(new Platform(newX, newY));
 
-        highestY = newY;
+        highestPlatform = { x: newX, y: newY };
     }
 }
 
+function removePlatforms() {
+    platforms = platforms.filter(platform => {
+        return platform.y + cameraY < height;
+    });
+}
 
 function draw() {
     background(185,183,165);
@@ -48,6 +61,7 @@ function draw() {
     }
 
     generatePlatforms();
+    removePlatforms();
 
     push();
     translate(0, cameraY);
