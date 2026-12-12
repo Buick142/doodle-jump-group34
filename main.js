@@ -6,6 +6,7 @@ let platforms = [];
 let x = 250;
 let y = 350;
 let playerImg;
+let cameraY = 0;
 
 function preload() {
     playerImg = loadImage("Player.png");
@@ -28,9 +29,18 @@ function setup() {
 function draw() {
     background(185,183,165);
 
+    if (player.y < height / 2) {
+        cameraY = height / 2 - player.y;
+    }
+
+    push();
+    translate(0, cameraY);
+
     for (let platform of platforms){
         platform.show();
     }
     player.show();
     player.move();
+
+    pop();
 }
