@@ -1,4 +1,6 @@
 let player;
+let score;
+let numberImages = [];
 let platforms = [];
 let x = 250;
 let y = 350;
@@ -7,15 +9,19 @@ let playerleft;
 let cameraY = 0;
 let playerimg;
 let titleimg;
-let gameStarted = false;
+let gamestarted = false;
 let maxHorizontalDistance = 100;
 let verticalDistance = 75;
 
 function preload() {
-    playerright = loadImage("./walk_right.gif");
-    playerleft = loadImage("./walk_left.gif");
-    playerimg = loadImage("./player.gif"); 
-    titleimg = loadImage("./skyhopper.gif");
+    playerright = loadImage("./gif/walk_right.gif");
+    playerleft = loadImage("./gif/walk_left.gif");
+    playerimg = loadImage("./gif/player.gif"); 
+    titleimg = loadImage("./gif/skyhopper.gif");
+
+    for (let i = 0; i < 10; i++) {
+        numberImages[i] = loadImage("./gif/number/" + i + ".jpg");
+    }
 }
 
 function setup() {
@@ -23,6 +29,7 @@ function setup() {
     frameRate(30);
 
     player = new Player(x, y);
+    score = new Score(player.y);
     platforms.push(new Platform(210, 430));
 
     for(let i = 1; i < 7; i++) {
@@ -59,8 +66,8 @@ function removePlatforms() {
 }
 
 function draw() {
-    if (!gameStarted) {
-        gameStarted = showMenu(titleimg);
+    if (!gamestarted) {
+        gamestarted = showMenu(titleimg);
         return; // Keep the game still while the menu animation plays.
     }
 
@@ -97,4 +104,8 @@ function draw() {
     player.move();
 
     pop();
+
+    // Draw the score outside the camera translation so it stays on screen.
+    score.update(player.y);
+    score.show(numberImages);
 }
