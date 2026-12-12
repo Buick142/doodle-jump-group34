@@ -9,7 +9,7 @@ let playerImg;
 let cameraY = 0;
 
 function preload() {
-    playerImg = loadImage("Player.png");
+    playerImg = loadImage("Player.gif");
 }
 
 function setup() {

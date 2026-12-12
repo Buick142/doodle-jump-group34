@@ -7,7 +7,8 @@ class Platform {
     }
 
     show() {
-        fill(50, 180, 90);
+        noStroke();
+        fill(116,114,116);
         rect(this.x, this.y, this.w, this.h);
     }
 }
