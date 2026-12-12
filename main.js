@@ -15,7 +15,7 @@ let verticalDistance = 75;
 function preload() {
     playerright = loadImage("walk_right.gif");
     playerleft = loadImage("walk_left.gif");
-    playerimg = loadImage("player.png"); 
+    playerimg = loadImage("player.gif"); 
 }
 
 function setup() {
