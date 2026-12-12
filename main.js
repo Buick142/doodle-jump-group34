@@ -5,11 +5,15 @@ let player;
 let platforms = [];
 let x = 250;
 let y = 350;
-let playerImg;
+let playerright;
+let playerleft;
 let cameraY = 0;
+let playerimg;
 
 function preload() {
-    playerImg = loadImage("Player.gif");
+    playerright = loadImage("walk_right.gif");
+    playerleft = loadImage("walk_left.gif");
+    playerimg = loadImage("player.png"); 
 }
 
 function setup() {
@@ -51,11 +55,25 @@ function draw() {
 
     push();
     translate(0, cameraY);
-
+    //player walk animation
     for (let platform of platforms){
         platform.show();
     }
-    player.show();
+    let img = playerimg;
+    if (keyIsDown(65)) {
+        img = playerleft;
+        playerleft.play();
+        playerright.pause();
+    } else if (keyIsDown(68)) {
+        img = playerright;
+        playerright.play();
+        playerleft.pause();
+    } else {
+        playerleft.pause();
+        playerright.pause();
+    }
+
+    player.show(img);
     player.move();
 
     pop();
