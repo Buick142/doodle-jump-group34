@@ -26,12 +26,28 @@ function setup() {
     }
 }
 
+function generatePlatforms() {
+    let highestY = Math.min(...platforms.map(p => p.y));
+
+    while(highestY > cameraY - 500) {
+        let newX = random(0, width - 80);
+        let newY = highestY - 75;
+
+        platforms.push(new Platform(newX, newY));
+
+        highestY = newY;
+    }
+}
+
+
 function draw() {
     background(185,183,165);
 
     if (player.y < height / 2) {
         cameraY = height / 2 - player.y;
     }
+
+    generatePlatforms();
 
     push();
     translate(0, cameraY);
