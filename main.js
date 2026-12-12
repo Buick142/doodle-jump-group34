@@ -1,7 +1,3 @@
-import Player from "./player.js";
-import Platform from "./platform.js";
-import showMenu from "./menu.js";
-
 let player;
 let platforms = [];
 let x = 250;
@@ -10,20 +6,21 @@ let playerright;
 let playerleft;
 let cameraY = 0;
 let playerimg;
-let titleImg;
+let titleimg;
 let gameStarted = false;
 let maxHorizontalDistance = 100;
 let verticalDistance = 75;
 
 function preload() {
-    playerright = loadImage("walk_right.gif");
-    playerleft = loadImage("walk_left.gif");
-    playerimg = loadImage("player.gif"); 
-    titleImg = loadImage("skyhopper.gif");
+    playerright = loadImage("./walk_right.gif");
+    playerleft = loadImage("./walk_left.gif");
+    playerimg = loadImage("./player.gif"); 
+    titleimg = loadImage("./skyhopper.gif");
 }
 
 function setup() {
     createCanvas(500, 500);
+    frameRate(30);
 
     player = new Player(x, y);
     platforms.push(new Platform(210, 430));
@@ -63,7 +60,7 @@ function removePlatforms() {
 
 function draw() {
     if (!gameStarted) {
-        gameStarted = showMenu(titleImg);
+        gameStarted = showMenu(titleimg);
         return; // Keep the game still while the menu animation plays.
     }
 

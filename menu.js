@@ -1,13 +1,13 @@
-export default function showMenu(title) {
+function showMenu(title) {
     background(185, 183, 165);
 
     push();
 
     // Keep the title centered and preserve its proportions.
     imageMode(CENTER);
-    let titlewidth = Math.min(360, width - 40);
-    let titleHeight = title.height * titlewidth / title.width;
-    image(title, width / 2, height / 2 - 60, titlewidth, titleHeight);
+    let titlewidth = 360;
+    let titleheight = 300;
+    image(title, width / 2, height / 2 - 60, titlewidth, titleheight);
 
     // Draw the Start button below the title.
     let buttonX = width / 2 - 75;
