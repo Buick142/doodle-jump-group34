@@ -1,3 +1,6 @@
+import Player from "./player.js";
+import Platform from "./platform.js";
+
 let player;
 let platforms = [];
 let x = 250;
@@ -12,7 +15,6 @@ function setup() {
     createCanvas(500, 500);
 
     player = new Player(x, y);
-
     platforms.push(new Platform(210, 430));
 
     for(let i = 1; i < 7; i++) {
