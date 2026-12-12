@@ -43,10 +43,10 @@ class Player {
     }
     }
 
-    show() {
+    show(img) {
         push();
         imageMode(CORNER);
-        image(playerImg, this.x, this.y, 40, 40);
+        image(img, this.x, this.y, 40, 40);
         pop();
     }
 
