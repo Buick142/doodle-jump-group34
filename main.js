@@ -133,7 +133,7 @@ function draw() {
     pop();
 
     if (player.y < height / 2) {
-        cameraY = height / 2 - player.y;
+        cameraY = Math.max(cameraY, height / 2 - player.y);
     }
 
     generatePlatforms();
@@ -144,9 +144,9 @@ function draw() {
     for (let platform of platforms){
         platform.x += platform.speed;
 
-    if (platform.x <= 0 || platform.x + platform.w >= width) {
-        platform.speed = -platform.speed;
-    }
+        if (platform.x <= 0 || platform.x + platform.w >= width) {
+            platform.speed = -platform.speed;
+        }
         platform.show();
     }
     //player walk animation
