@@ -93,13 +93,18 @@ function draw() {
 
     generatePlatforms();
     removePlatforms();
-
     push();
     translate(0, cameraY);
-    //player walk animation
+    //platform movement
     for (let platform of platforms){
+        platform.x += platform.speed;
+
+    if (platform.x <= 0 || platform.x + platform.w >= width) {
+        platform.speed = -platform.speed;
+    }
         platform.show();
     }
+    //player walk animation
     let img = playerimg;
     if (keyIsDown(65)) {
         img = playerleft;

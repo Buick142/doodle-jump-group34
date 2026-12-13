@@ -4,6 +4,7 @@ class Platform {
         this.y = y;
         this.w = 80;
         this.h = 12;
+        this.speed = 1;
     }
 
     show() {
