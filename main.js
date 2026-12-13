@@ -12,10 +12,10 @@ let maxHorizontalDistance = 100;
 let verticalDistance = 75;
 
 function preload() {
-    playerright = loadImage("./walk_right.gif");
-    playerleft = loadImage("./walk_left.gif");
-    playerimg = loadImage("./player.gif"); 
-    titleimg = loadImage("./skyhopper.gif");
+    playerright = loadImage("./gif/walk_right.gif");
+    playerleft = loadImage("./gif/walk_left.gif");
+    playerimg = loadImage("./gif/player.gif"); 
+    titleimg = loadImage("./gif/skyhopper.gif");
 }
 
 function setup() {
