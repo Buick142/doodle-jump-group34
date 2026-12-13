@@ -9,7 +9,7 @@ let playerleft;
 let cameraY = 0;
 let playerimg;
 let titleimg;
-let gamestarted = false;
+let gameStarted = false;
 let maxHorizontalDistance = 70;
 let verticalDistance = 75;
 let gameOver = false;
@@ -72,8 +72,8 @@ function checkGameOver() {
 }
 
 function draw() {
-    if (!gamestarted) {
-        gamestarted = showMenu(titleimg);
+    if (!gameStarted) {
+        gameStarted = showMenu(titleimg);
         return; // Keep the game still while the menu animation plays.
     }
 
