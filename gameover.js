@@ -40,6 +40,6 @@ function showGameover() {
     ) {
         return true;
     }
-    
+
     return false;
 }

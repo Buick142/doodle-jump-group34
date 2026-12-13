@@ -65,6 +65,12 @@ function removePlatforms() {
     });
 }
 
+function checkGameOver() {
+    if (player.y > height - cameraY) {
+        gameOver = true;
+    }
+}
+
 function draw() {
     if (!gamestarted) {
         gamestarted = showMenu(titleimg);
@@ -112,6 +118,9 @@ function draw() {
     player.move();
 
     pop();
+
+    // Check if the player has died
+    checkGameOver();
 
     // Draw the score outside the camera translation so it stays on screen.
     score.update(player.y);
