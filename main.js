@@ -71,6 +71,28 @@ function checkGameOver() {
     }
 }
 
+function resetGame() {
+    playerright.pause();
+    playerleft.pause();
+    x = 250;
+    y = 350;
+    player = new Player(x, y);
+
+    cameraY = 0;
+
+    score = new Score(player.y);
+
+    platforms = [];
+    platforms.push(new Platform(210, 430));
+
+    for (let i = 1; i < 7; i++) {
+        let platformX = random(0, width - 80);
+        let platformY = 430 - i * 75;
+
+        platforms.push(new Platform(platformX, platformY));
+    }
+}
+
 function draw() {
     if (!gameStarted) {
         gameStarted = showMenu(titleimg);
@@ -79,6 +101,7 @@ function draw() {
 
     if (gameOver) {
         if (showGameover()) {
+            resetGame();
             gameOver = false;
             gameStarted = false;
         }

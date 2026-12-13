@@ -11,12 +11,12 @@ function showGameover() {
     text("GAME OVER", width / 2, height / 2 - 80);
 
     // Button: Back to start screen
-    let buttonX = width / 2 - 75;
+    let buttonX = width / 2;
     let buttonY = height - 130;
-    let buttonWidth = 150;
+    let buttonWidth = 300;
     let buttonHeight = 48;
 
-    rectMode(CORNER);
+    rectMode(CENTER);
     stroke(30);
     strokeWeight(2);
     fill(235);
@@ -26,17 +26,17 @@ function showGameover() {
     fill(30);
     textAlign(CENTER, CENTER);
     textSize(24);
-    text("Back to start screen", width / 2, buttonY + buttonHeight / 2);
+    text("Back to start screen", buttonX, buttonY);
 
     pop();
 
-    // Check if the mouse is inside the button
+    // Check if mouse is inside button
     if (
         mouseIsPressed &&
-        mouseX > buttonX &&
-        mouseX < buttonX + buttonWidth &&
-        mouseY > buttonY &&
-        mouseY < buttonY + buttonHeight
+        mouseX > buttonX - buttonWidth / 2 &&
+        mouseX < buttonX + buttonWidth / 2 &&
+        mouseY > buttonY - buttonHeight / 2 &&
+        mouseY < buttonY + buttonHeight / 2
     ) {
         return true;
     }
