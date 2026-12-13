@@ -13,12 +13,15 @@ let gameStarted = false;
 let maxHorizontalDistance = 70;
 let verticalDistance = 75;
 let gameOver = false;
+let startimg;
 
 function preload() {
     playerright = loadImage("./gif/walk_right.gif");
     playerleft = loadImage("./gif/walk_left.gif");
     playerimg = loadImage("./gif/player.gif"); 
     titleimg = loadImage("./gif/skyhopper.gif");
+    startimg = loadImage("./gif/start.gif");
+    gamebg = loadImage("./gif/background.gif");
     for (let i = 0; i < 10; i++) {
        numberImages[i] = loadImage("./gif/number/" + i + ".jpg");
     }
@@ -95,7 +98,7 @@ function resetGame() {
 
 function draw() {
     if (!gameStarted) {
-        gameStarted = showMenu(titleimg);
+        gameStarted = showMenu(titleimg,startimg);
         return; // Keep the game still while the menu animation plays.
     }
 
@@ -109,6 +112,12 @@ function draw() {
     }
 
     background(185,183,165);
+    //background image
+    push();
+    imageMode(CORNER);
+    tint(255, 100); // Set transparency to 100
+    image(gamebg, 0, 0, width, height);
+    pop();
 
     if (player.y < height / 2) {
         cameraY = height / 2 - player.y;

@@ -1,5 +1,10 @@
-function showMenu(title) {
+function showMenu(title,start) {
     background(185, 183, 165);
+    push();
+    imageMode(CORNER);
+    tint(255, 200); // Set transparency to 150
+    image(gamebg, 0, 0, width, height);
+    pop();
 
     push();
 
@@ -10,23 +15,10 @@ function showMenu(title) {
     image(title, width / 2, height / 2 - 60, titlewidth, titleheight);
 
     // Draw the Start button below the title.
-    let buttonX = width / 2 - 75;
-    let buttonY = height - 90;
-    let buttonWidth = 150;
-    let buttonHeight = 48;
-
-
-    rectMode(CORNER);
-    stroke(30);
-    strokeWeight(2);
-    fill(235);
-    rect(buttonX, buttonY, buttonWidth, buttonHeight, 8);
-
-    noStroke();
-    fill(30);
-    textAlign(CENTER, CENTER);
-    textSize(24);
-    text("Start", width / 2, buttonY + buttonHeight / 2);
+    let buttonwidth = 200;
+    let buttonheight = 200;
+    imageMode(CENTER);
+    image(start, width / 2, height / 2 + 100, buttonwidth, buttonheight);
 
     pop();
 
