@@ -98,6 +98,10 @@ function draw() {
     translate(0, cameraY);
     //player walk animation
     for (let platform of platforms){
+        platform.x += 1;
+        if (platform.x > width) {
+            platform.x = -platform.w;
+        }
         platform.show();
     }
     let img = playerimg;
