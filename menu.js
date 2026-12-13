@@ -1,27 +1,38 @@
-function showMenu(title,start) {
+
+function showMenu(title, start) {
     background(185, 183, 165);
+
     push();
     imageMode(CORNER);
-    tint(255, 200); // Set transparency to 150
+    tint(255, 200);
     image(gamebg, 0, 0, width, height);
     pop();
 
     push();
 
-    // Keep the title centered and preserve its proportions.
+    // Draw title
     imageMode(CENTER);
     let titlewidth = 480;
     let titleheight = 400;
     image(title, width / 2, height / 2 - 60, titlewidth, titleheight);
 
-    // Draw the Start button below the title.
+    // Start button dimensions
     let buttonwidth = 200;
     let buttonheight = 200;
+    let buttonX = width / 2;
+    let buttonY = height / 2 + 100;
+
+    // Draw start button
     imageMode(CENTER);
-    image(start, width / 2, height / 2 + 100, buttonwidth, buttonheight);
+    image(start, buttonX, buttonY, buttonwidth, buttonheight);
 
     pop();
 
-    // main.js uses this result to decide when to start the game.
-    return mouseIsPressed;
+    // Detect click inside start button
+    if (startButtonClicked) {
+        startButtonClicked = false;
+        return true;
+    }
+
+    return false;
 }

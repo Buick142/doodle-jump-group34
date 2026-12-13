@@ -31,14 +31,17 @@ function showGameover() {
     pop();
 
     // Check if mouse is inside button
-    if (
-        mouseIsPressed &&
-        mouseX > buttonX - buttonWidth / 2 &&
-        mouseX < buttonX + buttonWidth / 2 &&
-        mouseY > buttonY - buttonHeight / 2 &&
-        mouseY < buttonY + buttonHeight / 2
-    ) {
-        return true;
+    if (gameoverButtonClicked) {
+        gameoverButtonClicked = false;
+
+        if (
+            mouseX > buttonX - buttonWidth / 2 &&
+            mouseX < buttonX + buttonWidth / 2 &&
+            mouseY > buttonY - buttonHeight / 2 &&
+            mouseY < buttonY + buttonHeight / 2
+        ) {
+            return true;
+        }
     }
 
     return false;

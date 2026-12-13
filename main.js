@@ -1,3 +1,4 @@
+//Global variables
 let player;
 let score;
 let numberImages = [];
@@ -14,6 +15,8 @@ let maxHorizontalDistance = 70;
 let verticalDistance = 75;
 let gameOver = false;
 let startimg;
+let startButtonClicked = false;
+let gameoverButtonClicked = false;
 
 function preload() {
     playerright = loadImage("./gif/walk_right.gif");
@@ -71,6 +74,16 @@ function removePlatforms() {
 function checkGameOver() {
     if (player.y > height - cameraY) {
         gameOver = true;
+    }
+}
+
+function mousePressed() {
+    if (!gameStarted && !gameOver) {
+        startButtonClicked = true;
+    }
+
+    if (gameOver) {
+        gameoverButtonClicked = true;
     }
 }
 
