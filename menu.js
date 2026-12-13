@@ -5,8 +5,8 @@ function showMenu(title) {
 
     // Keep the title centered and preserve its proportions.
     imageMode(CENTER);
-    let titlewidth = 360;
-    let titleheight = 300;
+    let titlewidth = 480;
+    let titleheight = 400;
     image(title, width / 2, height / 2 - 60, titlewidth, titleheight);
 
     // Draw the Start button below the title.
