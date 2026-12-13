@@ -25,6 +25,7 @@ function preload() {
     titleimg = loadImage("./gif/skyhopper.gif");
     startimg = loadImage("./gif/start.gif");
     gamebg = loadImage("./gif/background.gif");
+    gmeoverimg = loadImage("./gif/gameover.png");
     for (let i = 0; i < 10; i++) {
        numberImages[i] = loadImage("./gif/number/" + i + ".jpg");
     }
@@ -116,7 +117,7 @@ function draw() {
     }
 
     if (gameOver) {
-        if (showGameover(score)) {
+        if (showGameover(score, gmeoverimg,startimg)) {
             resetGame();
             gameOver = false;
             gameStarted = false;

@@ -1,36 +1,41 @@
-function showGameover(score) {
+function showGameover(score, gmeoverimg,start) {
     background(185, 183, 165);
 
     push();
 
     // Draw game over text
-    textAlign(CENTER, CENTER);
-    textSize(48);
-    fill(30);
-    noStroke();
-    text("GAME OVER", width / 2, height / 2 - 80);
+    imageMode(CENTER);
+
+    let gifWidth = 300;
+    let gifHeight = gmeoverimg.height * gifWidth / gmeoverimg.width;
+
+    image(
+    gmeoverimg,
+    width / 2, height / 2 - 80,
+    gifWidth, gifHeight
+    );
 
     // Display final score
-    textSize(28);
-    text("YOUR SCORE: " + score.points, width / 2, height / 2 - 35);
+    push();
+    imageMode(CORNER);
+    blendMode(MULTIPLY); 
+    let x = (width - String(score.points).length * 36) / 2;
 
+    for (let number of String(score.points)) {
+        image(numberImages[number], x, height / 2, 36, 36);
+        x = x + 36;
+    }
+
+    pop();
+    
     // Button: Back to start screen
     let buttonX = width / 2;
     let buttonY = height - 130;
-    let buttonWidth = 300;
-    let buttonHeight = 48;
+    let buttonWidth = 200;
+    let buttonHeight = 200;
 
-    rectMode(CENTER);
-    stroke(30);
-    strokeWeight(2);
-    fill(235);
-    rect(buttonX, buttonY, buttonWidth, buttonHeight, 8);
-
-    noStroke();
-    fill(30);
-    textAlign(CENTER, CENTER);
-    textSize(24);
-    text("Back to start screen", buttonX, buttonY);
+    imageMode(CENTER);
+    image(start, buttonX, buttonY, buttonWidth, buttonHeight);
 
     pop();
 
