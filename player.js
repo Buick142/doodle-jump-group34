@@ -6,7 +6,7 @@ class Player {
         this.h = 40;
         this.velocityY = 0;
         this.gravity = 0.5;
-        this.jumpForce = -10;
+        this.jumpForce = -11;
         this.speed = 5;
     }
 

@@ -10,7 +10,7 @@ let cameraY = 0;
 let playerimg;
 let titleimg;
 let gamestarted = false;
-let maxHorizontalDistance = 100;
+let maxHorizontalDistance = 70;
 let verticalDistance = 75;
 let gameOver = false;
 
@@ -45,13 +45,13 @@ function generatePlatforms() {
         prev.y < curr.y ? prev : curr
     );
 
-    while(highestPlatform.y > cameraY - 500) {
+    while(highestPlatform.y > -cameraY - height) {
 
-        let minX = Math.max(0, highestPlatform.x - 100);
-        let maxX = Math.min(width - 80, highestPlatform.x + 100);
+        let minX = Math.max(0, highestPlatform.x - maxHorizontalDistance);
+        let maxX = Math.min(width - 80, highestPlatform.x + maxHorizontalDistance);
 
         let newX = random(minX, maxX);
-        let newY = highestPlatform.y - 75;
+        let newY = highestPlatform.y - verticalDistance;
 
         platforms.push(new Platform(newX, newY));
 
