@@ -4,7 +4,7 @@ class Platform {
         this.y = y;
         this.w = 80;
         this.h = 12;
-        this.speed = 1;
+        this.speed = random([-2, -1, 1, 2]); // Random speed
     }
 
     show() {
