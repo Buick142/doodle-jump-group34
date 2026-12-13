@@ -1,4 +1,4 @@
-function showGameover() {
+function showGameover(score) {
     background(185, 183, 165);
 
     push();
@@ -9,6 +9,10 @@ function showGameover() {
     fill(30);
     noStroke();
     text("GAME OVER", width / 2, height / 2 - 80);
+
+    // Display final score
+    textSize(28);
+    text("YOUR SCORE: " + score.points, width / 2, height / 2 - 35);
 
     // Button: Back to start screen
     let buttonX = width / 2;

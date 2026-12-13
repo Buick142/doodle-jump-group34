@@ -116,7 +116,7 @@ function draw() {
     }
 
     if (gameOver) {
-        if (showGameover()) {
+        if (showGameover(score)) {
             resetGame();
             gameOver = false;
             gameStarted = false;
