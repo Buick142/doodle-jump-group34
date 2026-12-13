@@ -10,6 +10,7 @@ let titleimg;
 let gameStarted = false;
 let maxHorizontalDistance = 100;
 let verticalDistance = 75;
+let gameOver = false;
 
 function preload() {
     playerright = loadImage("./gif/walk_right.gif");
@@ -59,9 +60,18 @@ function removePlatforms() {
 }
 
 function draw() {
+
     if (!gameStarted) {
         gameStarted = showMenu(titleimg);
         return; // Keep the game still while the menu animation plays.
+    }
+
+    if (gameOver) {
+        if (showGameover()) {
+            gameOver = false;
+            gameStarted = false;
+        }
+        return;
     }
 
     background(185,183,165);
