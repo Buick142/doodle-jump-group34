@@ -18,10 +18,6 @@ function preload() {
     playerleft = loadImage("./gif/walk_left.gif");
     playerimg = loadImage("./gif/player.gif"); 
     titleimg = loadImage("./gif/skyhopper.gif");
-
-    for (let i = 0; i < 10; i++) {
-        numberImages[i] = loadImage("./gif/number/" + i + ".jpg");
-    }
 }
 
 function setup() {
