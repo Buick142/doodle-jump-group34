@@ -6,34 +6,20 @@ class Platform {
         this.h = 12;
         this.type = type;
         this.speed = random([-2, -1, 1, 2]);
-        this.axis = random(["x", "y"]);
-        this.startY = y;
         this.broken = false;
     }
 
     move() {
         // Normal and breaking platforms stay still.
-        if (this.type !== "moving" || this.broken) {
-            return;
-        }
+            if (this.type !== "moving" || this.broken) return;
 
-        if (this.axis === "x") {
-            this.x += this.speed;
+        this.x += this.speed;
+        //Reverse direction when hitting the screen
+        if (this.x <= 0 || this.x + this.w >= width) {
+        this.x = constrain(this.x, 0, width - this.w);
+        this.speed = -this.speed;
+    }
 
-            // Reverse direction at the left and right edges.
-            if (this.x <= 0 || this.x + this.w >= width) {
-                this.x = constrain(this.x, 0, width - this.w);
-                this.speed = -this.speed;
-            }
-        } else {
-            this.y += this.speed;
-
-            // Move vertically around the original height, using game coordinates.
-            if (this.y <= this.startY - 10 || this.y >= this.startY + 10) {
-                this.y = constrain(this.y, this.startY - 10, this.startY + 10);
-                this.speed = -this.speed;
-            }
-        }
     }
 
     show() {
