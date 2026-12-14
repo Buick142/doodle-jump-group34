@@ -18,6 +18,7 @@ let startimg;
 let startButtonClicked = false;
 let gameoverButtonClicked = false;
 
+// Game Artstyle
 function preload() {
     playerright = loadImage("./gif/walk_right.gif");
     playerleft = loadImage("./gif/walk_left.gif");
@@ -30,6 +31,7 @@ function preload() {
     }
 }
 
+// Game setup
 function setup() {
     createCanvas(500, 500);
     frameRate(30);
@@ -46,6 +48,7 @@ function setup() {
     }
 }
 
+// Platform generation
 function generatePlatforms() {
     let highestPlatform = platforms.reduce((prev, curr) => 
         prev.y < curr.y ? prev : curr
@@ -65,18 +68,21 @@ function generatePlatforms() {
     }
 }
 
+// Platform removal
 function removePlatforms() {
     platforms = platforms.filter(platform => {
         return platform.y + cameraY < height;
     });
 }
 
+// Trigger Game Over
 function checkGameOver() {
     if (player.y > height - cameraY) {
         gameOver = true;
     }
 }
 
+// Buttons
 function mousePressed() {
     if (!gameStarted && !gameOver) {
         startButtonClicked = true;
@@ -87,6 +93,7 @@ function mousePressed() {
     }
 }
 
+// Reset game after Game Over
 function resetGame() {
     playerright.pause();
     playerleft.pause();
@@ -109,6 +116,7 @@ function resetGame() {
     }
 }
 
+// Game engine
 function draw() {
     if (!gameStarted) {
         gameStarted = showMenu(titleimg,startimg);
