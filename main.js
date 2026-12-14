@@ -1,4 +1,4 @@
-//Global variables
+// Global variables
 let player;
 let score;
 let numberImages = [];
@@ -43,7 +43,8 @@ function setup() {
         let x = random(0, width - 80);
         let y = 430 - i * 75;
 
-        platforms.push(new Platform(x, y));
+        let type = random(["normal", "moving", "breaking"]);
+        platforms.push(new Platform(x, y, type));
     }
 }
 
@@ -60,7 +61,8 @@ function generatePlatforms() {
         let newX = random(minX, maxX);
         let newY = highestPlatform.y - verticalDistance;
 
-        platforms.push(new Platform(newX, newY));
+        let type = random(["normal", "moving", "breaking"]);
+        platforms.push(new Platform(newX, newY, type));
 
         highestPlatform = { x: newX, y: newY };
     }
@@ -68,7 +70,8 @@ function generatePlatforms() {
 
 function removePlatforms() {
     platforms = platforms.filter(platform => {
-        return platform.y + cameraY < height;
+        // Remove broken platforms and platforms below the screen.
+        return !platform.broken && platform.y + cameraY < height;
     });
 }
 
@@ -106,7 +109,8 @@ function resetGame() {
         let platformX = random(0, width - 80);
         let platformY = 430 - i * 75;
 
-        platforms.push(new Platform(platformX, platformY));
+        let type = random(["normal", "moving", "breaking"]);
+        platforms.push(new Platform(platformX, platformY, type));
     }
 }
 
@@ -126,7 +130,7 @@ function draw() {
     }
 
     background(185,183,165);
-    //background image
+    // Background image
     push();
     imageMode(CORNER);
     tint(255, 100); // Set transparency to 100
@@ -141,16 +145,12 @@ function draw() {
     removePlatforms();
     push();
     translate(0, cameraY);
-    //platform movement
-    for (let platform of platforms){
-        platform.x += platform.speed;
-
-        if (platform.x <= 0 || platform.x + platform.w >= width) {
-            platform.speed = -platform.speed;
-        }
+    // Each platform handles movement according to its type.
+    for (let platform of platforms) {
+        platform.move();
         platform.show();
     }
-    //player walk animation
+    // Player walking animation
     let img = playerimg;
     if (keyIsDown(65)) {
         img = playerleft;

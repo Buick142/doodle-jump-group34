@@ -28,19 +28,30 @@ class Player {
         // Screen boundaries
         this.x = constrain(this.x, 0, width - this.w);
 
-        // Collision with platforms
-        for(let platform of platforms) {
-        if( 
-            this.velocityY > 0 &&
-            this.x + this.w > platform.x &&
-            this.x < platform.x + platform.w &&
-            this.y + this.h <= platform.y + 10 &&
-            this.y + this.h + this.velocityY >= platform.y
-        ) {
-            this.y = platform.y - this.h;
-            this.velocityY = this.jumpForce;
+        // Bounce only when landing on an intact platform from above.
+        for (let platform of platforms) {
+            if (platform.broken) {
+                continue;
+            }
+
+            if (
+                this.velocityY > 0 &&
+                this.x + this.w > platform.x &&
+                this.x < platform.x + platform.w &&
+                this.y + this.h <= platform.y + 10 &&
+                this.y + this.h + this.velocityY >= platform.y
+            ) {
+                this.y = platform.y - this.h;
+                this.velocityY = this.jumpForce;
+
+                // Breaking platforms disappear only after the player lands on them.
+                if (platform.type === "breaking") {
+                    platform.broken = true;
+                }
+
+                break;
+            }
         }
-    }
     }
 
     show(img) {
